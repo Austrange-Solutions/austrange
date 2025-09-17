@@ -1,13 +1,13 @@
 "use client";
-
 import { BlogPost as BlogPostType } from "@/data/blogData";
+import { IBlogPost } from "@/models/BlogPost";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { CalendarDays, Clock } from "lucide-react";
 
 interface BlogListProps {
-  posts: BlogPostType[];
+  posts: (BlogPostType | IBlogPost)[];
 }
 
 export function BlogList({ posts }: BlogListProps) {
@@ -22,7 +22,7 @@ export function BlogList({ posts }: BlogListProps) {
           viewport={{ once: true }}
           className="group"
         >
-          <Link href={`/blog/${post.id}`} className="block">
+          <Link href={`/blog/${(post as IBlogPost).slug || (post as BlogPostType).id}`} className="block">
             <div className="bg-white dark:bg-neutral-800 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
               {/* Image */}
               <div className="relative h-52 overflow-hidden">
