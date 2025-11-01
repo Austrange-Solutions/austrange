@@ -1,6 +1,7 @@
 "use client";
 
 import { BlogPost as BlogPostType } from "@/data/blogData";
+import { IBlogPost } from "@/models/BlogPost";
 import { motion } from "framer-motion";
 import { CalendarDays, Clock, ArrowLeft } from "lucide-react";
 import Image from "next/image";
@@ -11,7 +12,7 @@ import { TracingBeam } from "../ui/tracing-beam";
 import { cn } from "@/lib/utils";
 
 interface BlogPostProps {
-  post: BlogPostType;
+  post: BlogPostType | IBlogPost;
 }
 
 export function BlogPost({ post }: BlogPostProps) {

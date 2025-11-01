@@ -1,16 +1,34 @@
 import { BlogPost } from "@/components/Blog/BlogPost";
-import { blogPosts } from "@/data/blogData";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
 type Params = Promise<{ slug: string }>;
-// Generate metadata for each blog post - use direct type annotation without interface
 
+async function getBlogPost(slug: string) {
+  try {
+    const baseUrl = process.env.NEXTAUTH_URL || 'http://localhost:3000';
+    const response = await fetch(`${baseUrl}/api/blogs/${slug}`, {
+      cache: 'no-store',
+    });
+    
+    if (!response.ok) {
+      return null;
+    }
+    
+    const data = await response.json();
+    return data.success ? data.data : null;
+  } catch (error) {
+    console.error('Error fetching blog post:', error);
+    return null;
+  }
+}
+
+// Generate metadata for each blog post
 export async function generateMetadata(props: {
   params: Params;
 }): Promise<Metadata> {
   const params = await props.params;
-  const post = blogPosts.find((post) => post.id === params.slug);
+  const post = await getBlogPost(params.slug);
 
   if (!post) {
     return {
@@ -24,10 +42,9 @@ export async function generateMetadata(props: {
   };
 }
 
-// Use direct type annotation without interface for page component
 export default async function BlogPostPage(props: { params: Params }) {
   const params = await props.params;
-  const post = blogPosts.find((post) => post.id === params.slug);
+  const post = await getBlogPost(params.slug);
 
   if (!post) {
     notFound();
