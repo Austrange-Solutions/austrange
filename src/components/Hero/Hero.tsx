@@ -19,7 +19,7 @@ export function Hero() {
   return (
     <div className="heroSection">
       <div className="z-10 flex flex-col min-h-screen items-center md:py-32 py-48">
-        <Link href={"https://www.e-sight.tech/"} target="_blank">
+        <Link href={"https://www.maceazy.com/"} target="_blank">
           <div className="group relative mx-auto flex items-center justify-center rounded-full px-4 py-1.5 my-6 shadow-[inset_0_-8px_10px_#8fdfff1f] transition-shadow duration-500 ease-out hover:shadow-[inset_0_-5px_10px_#8fdfff3f] ">
             <span
               className={cn(
@@ -36,7 +36,7 @@ export function Hero() {
             />
             🎉 <hr className="mx-2 h-4 w-px shrink-0 bg-neutral-500" />
             <AnimatedGradientText className="text-sm font-medium">
-              Introducing e-Sight
+              Introducing Maceazy
             </AnimatedGradientText>
             <ChevronRight
               className="ml-1 size-4 stroke-neutral-500 transition-transform
@@ -58,10 +58,10 @@ export function Hero() {
             focused on creating socially impactful technologies.
           </p>
           <div className="flex items-center justify-center space-x-4">
-            <Link href={"https://www.e-sight.tech/"} target="_blank">
+            <Link href={"https://donate.maceazy.com/"} target="_blank">
               <ShimmerButton className="shadow-2xl">
                 <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
-                  Support e-Sight
+                  Support Maceazy
                 </span>
               </ShimmerButton>
             </Link>

@@ -138,12 +138,27 @@ export function BlogPost({ post }: BlogPostProps) {
                   {...props} 
                 />
               ),
-              p: ({ className, ...props }) => (
-                <p 
-                  className={cn("my-4 text-neutral-700 dark:text-neutral-300", className)} 
-                  {...props} 
-                />
-              ),
+              p: ({ node, className, children, ...props }) => {
+                // If the paragraph contains only an image element, render a block wrapper
+                // so we don't end up with a <div> inside a <p> which breaks HTML nesting.
+                const isImageOnly = node && node.children && node.children.length === 1 && node.children[0].type === 'element' && node.children[0].tagName === 'img';
+                if (isImageOnly) {
+                  return (
+                    <div className={cn('my-8 rounded-lg overflow-hidden', className)} {...props}>
+                      {children}
+                    </div>
+                  );
+                }
+
+                return (
+                  <p
+                    className={cn('my-4 text-neutral-700 dark:text-neutral-300', className)}
+                    {...props}
+                  >
+                    {children}
+                  </p>
+                );
+              },
               ul: ({ className, ...props }) => (
                 <ul 
                   className={cn("list-disc pl-6 my-4", className)} 
@@ -168,15 +183,15 @@ export function BlogPost({ post }: BlogPostProps) {
                   {...props}
                 />
               ),
-              img: ({src, alt, className, ...props}) => (
-                <div className="my-8 rounded-lg overflow-hidden">
-                  <img
-                    src={src}
-                    alt={alt}
-                    className={cn("w-full h-auto rounded-lg", className)}
-                    {...props}
-                  />
-                </div>
+              img: ({ src, alt, className, ...props }) => (
+                // Render the image element itself. Paragraph renderer will wrap it when
+                // appropriate to provide the block wrapper and avoid invalid nesting.
+                <img
+                  src={src}
+                  alt={alt}
+                  className={cn('w-full h-auto rounded-lg', className)}
+                  {...props}
+                />
               ),
             }}
           >

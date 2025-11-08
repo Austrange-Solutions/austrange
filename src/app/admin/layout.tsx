@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Admin Dashboard - Austrange",
@@ -13,20 +12,15 @@ export default function AdminLayout({
 }) {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <nav className="bg-white dark:bg-gray-800 shadow">
+      {/* <nav className="bg-white dark:bg-gray-800 shadow">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center py-4">
             <h1 className="text-xl font-bold">Austrange Admin</h1>
-            <Link
-              href="/"
-              className="text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300"
-            >
-              ← Back to Site
-            </Link>
+            
           </div>
         </div>
-      </nav>
-      <main className="py-8">
+      </nav> */}
+      <main className="mt-17 border-t border-gray-200 dark:border-gray-700">
         {children}
       </main>
     </div>

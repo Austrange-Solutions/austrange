@@ -24,7 +24,7 @@ const footerNavs = [
   {
     label: "Product",
     items: [
-      { name: "E-SIGHT", href: "#product" },
+      { name: "E-Kaathi", href: "#product" },
       { name: "Features", href: "#product" },
       { name: "Impact", href: "#impact" },
     ],

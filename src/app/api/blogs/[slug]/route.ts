@@ -37,72 +37,11 @@ export async function GET(request: NextRequest, context: RouteContext) {
   }
 }
 
-// PUT - Update a blog post
-export async function PUT(request: NextRequest, context: RouteContext) {
-  try {
-    const { slug } = await context.params;
-    await connectDB();
-    
-    const body = await request.json();
-    
-    // Calculate read time if content is being updated
-    if (body.content) {
-      const wordsPerMinute = 200;
-      const wordCount = body.content.split(' ').length;
-      const readTimeMinutes = Math.ceil(wordCount / wordsPerMinute);
-      body.readTime = `${readTimeMinutes} min read`;
-    }
-    
-    const post = await BlogPost.findOneAndUpdate(
-      { slug },
-      { ...body, updatedAt: new Date() },
-      { new: true, runValidators: true }
-    );
-    
-    if (!post) {
-      return NextResponse.json(
-        { success: false, message: 'Blog post not found' },
-        { status: 404 }
-      );
-    }
-    
-    return NextResponse.json({
-      success: true,
-      data: post
-    });
-  } catch (error) {
-    console.error('Error updating blog post:', error);
-    return NextResponse.json(
-      { success: false, message: 'Failed to update blog post' },
-      { status: 500 }
-    );
-  }
+// PUT/DELETE moved to admin namespace. Public update/delete not allowed here.
+export async function PUT() {
+  return NextResponse.json({ success: false, message: 'Method Not Allowed' }, { status: 405 });
 }
 
-// DELETE - Delete a blog post
-export async function DELETE(request: NextRequest, context: RouteContext) {
-  try {
-    const { slug } = await context.params;
-    await connectDB();
-    
-    const post = await BlogPost.findOneAndDelete({ slug });
-    
-    if (!post) {
-      return NextResponse.json(
-        { success: false, message: 'Blog post not found' },
-        { status: 404 }
-      );
-    }
-    
-    return NextResponse.json({
-      success: true,
-      message: 'Blog post deleted successfully'
-    });
-  } catch (error) {
-    console.error('Error deleting blog post:', error);
-    return NextResponse.json(
-      { success: false, message: 'Failed to delete blog post' },
-      { status: 500 }
-    );
-  }
+export async function DELETE() {
+  return NextResponse.json({ success: false, message: 'Method Not Allowed' }, { status: 405 });
 }

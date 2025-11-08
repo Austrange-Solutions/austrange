@@ -28,7 +28,7 @@ The landscape of assistive technology is rapidly evolving, with innovations that
 
 Wearable devices incorporating AI have revolutionized how visually impaired individuals navigate urban environments. These systems now provide context-aware guidance, detecting and communicating obstacles in real-time with unprecedented accuracy.
 
-Our E-SIGHT smart blind stick builds upon these innovations by integrating ultrasonic sensors with haptic feedback, creating a comprehensive navigation experience that enhances user confidence and safety.
+Our E-Kaathi smart blind stick builds upon these innovations by integrating ultrasonic sensors with haptic feedback, creating a comprehensive navigation experience that enhances user confidence and safety.
 
 ## Voice Recognition Breakthroughs
 
@@ -42,7 +42,7 @@ Computer vision algorithms can now identify objects, read text, and recognize fa
 
 ## Looking Forward
 
-The combination of these technologies creates a synergistic effect, enabling more comprehensive and intuitive assistive solutions. As we continue developing E-SIGHT, we're focused on integrating these breakthroughs to create truly transformative tools for those with visual impairments.
+The combination of these technologies creates a synergistic effect, enabling more comprehensive and intuitive assistive solutions. As we continue developing E-Kaathi, we're focused on integrating these breakthroughs to create truly transformative tools for those with visual impairments.
     `,
     coverImage: "https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=2669&auto=format&fit=crop",
     author: {
@@ -55,17 +55,17 @@ The combination of these technologies creates a synergistic effect, enabling mor
     tags: ["Assistive Technology", "Innovation", "Accessibility"]
   },
   {
-    id: "e-sight-field-testing",
-    title: "E-SIGHT Field Testing: Results and Learnings",
-    excerpt: "Detailed insights from our recent field testing of the E-SIGHT prototype with users from the visually impaired community.",
+    id: "e-Kaathi-field-testing",
+    title: "E-Kaathi Field Testing: Results and Learnings",
+    excerpt: "Detailed insights from our recent field testing of the E-Kaathi prototype with users from the visually impaired community.",
     content: `
-# E-SIGHT Field Testing: Results and Learnings
+# E-Kaathi Field Testing: Results and Learnings
 
-After months of development, we recently conducted extensive field testing of our E-SIGHT prototype with members of the visually impaired community. The feedback and data collected have been invaluable in refining our product.
+After months of development, we recently conducted extensive field testing of our E-Kaathi prototype with members of the visually impaired community. The feedback and data collected have been invaluable in refining our product.
 
 ## Testing Methodology
 
-We recruited 25 participants with varying degrees of visual impairment, from partial to complete vision loss. Each participant used E-SIGHT in different environments:
+We recruited 25 participants with varying degrees of visual impairment, from partial to complete vision loss. Each participant used E-Kaathi in different environments:
 
 - Urban streets with high pedestrian traffic
 - Public transportation hubs
@@ -78,7 +78,7 @@ Participants were given tasks to navigate to specific locations while researcher
 
 ### Navigation Accuracy
 
-E-SIGHT achieved an 87% accuracy rate in obstacle detection, with particularly strong performance in identifying:
+E-Kaathi achieved an 87% accuracy rate in obstacle detection, with particularly strong performance in identifying:
 - Approaching pedestrians
 - Uneven surfaces
 - Overhead obstacles
@@ -96,11 +96,11 @@ Areas for improvement included:
 2. More granular feedback for different types of obstacles
 3. Improved performance in high-noise environments
 
-![E-SIGHT Testing](https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=2670&auto=format&fit=crop)
+![E-Kaathi Testing](https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=2670&auto=format&fit=crop)
 
 ## Impact Stories
 
-"For the first time in years, I felt confident walking through a crowded mall without assistance. The E-SIGHT detected obstacles I would have missed with my traditional cane." - Test Participant
+"For the first time in years, I felt confident walking through a crowded mall without assistance. The E-Kaathi detected obstacles I would have missed with my traditional cane." - Test Participant
 
 ## Next Steps
 
@@ -110,7 +110,7 @@ Based on testing results, we've prioritized several enhancements for the next pr
 - Integration with smartphone navigation apps
 - Weather-resistant housing improvements
 
-We're grateful to all participants for their valuable feedback and are excited to incorporate these learnings into making E-SIGHT even more effective.
+We're grateful to all participants for their valuable feedback and are excited to incorporate these learnings into making E-Kaathi even more effective.
     `,
     coverImage: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=2670&auto=format&fit=crop",
     author: {
@@ -120,7 +120,7 @@ We're grateful to all participants for their valuable feedback and are excited t
     },
     publishedAt: "2024-03-22",
     readTime: "9 min read",
-    tags: ["E-SIGHT", "Field Testing", "User Experience"]
+    tags: ["E-Kaathi", "Field Testing", "User Experience"]
   },
   {
     id: "future-of-assistive-tech",
@@ -165,7 +165,7 @@ As these technologies advance, important ethical questions arise concerning priv
 
 ## Our Commitment
 
-As we develop the next generations of E-SIGHT and future products, we're committed to incorporating these emerging technologies responsibly, always guided by the needs and experiences of the communities we serve.
+As we develop the next generations of E-Kaathi and future products, we're committed to incorporating these emerging technologies responsibly, always guided by the needs and experiences of the communities we serve.
 
 The future of assistive technology is not just about what's technically possible—it's about creating meaningful tools that expand human potential and independence for all.
     `,
@@ -182,7 +182,7 @@ The future of assistive technology is not just about what's technically possible
   {
     id: "austrange-ngo-partnership",
     title: "Austrange Announces Strategic Partnership with Vision Care NGO",
-    excerpt: "Details of our new collaboration with a leading vision care NGO to bring E-SIGHT technology to underserved communities.",
+    excerpt: "Details of our new collaboration with a leading vision care NGO to bring E-Kaathi technology to underserved communities.",
     content: `
 # Austrange Announces Strategic Partnership with Vision Care NGO
 
@@ -194,7 +194,7 @@ This collaboration represents a significant step in our mission to make assistiv
 
 ### 1. Technology Distribution Program
 
-Together with VisionForward, we'll be launching a program to distribute 500 E-SIGHT devices to individuals from economically disadvantaged backgrounds over the next 18 months. The program will prioritize:
+Together with VisionForward, we'll be launching a program to distribute 500 E-Kaathi devices to individuals from economically disadvantaged backgrounds over the next 18 months. The program will prioritize:
 
 - Students pursuing higher education
 - Working professionals navigating urban environments
@@ -202,7 +202,7 @@ Together with VisionForward, we'll be launching a program to distribute 500 E-SI
 
 ### 2. Training & Support Network
 
-A comprehensive training program will accompany device distribution, ensuring users can maximize the benefits of E-SIGHT technology. This includes:
+A comprehensive training program will accompany device distribution, ensuring users can maximize the benefits of E-Kaathi technology. This includes:
 
 - In-person training sessions in 12 major cities
 - Online support resources and video tutorials
@@ -226,15 +226,15 @@ Through this partnership, we aim to:
 
 ## Words from Leadership
 
-"This partnership represents exactly the kind of impact we envisioned when founding Austrange Solutions. By combining our technological innovation with VisionForward's deep community connections and expertise, we can ensure E-SIGHT reaches those who can benefit most from it." - Abdus Samad Qureshi, CEO of Austrange Solutions
+"This partnership represents exactly the kind of impact we envisioned when founding Austrange Solutions. By combining our technological innovation with VisionForward's deep community connections and expertise, we can ensure E-Kaathi reaches those who can benefit most from it." - Abdus Samad Qureshi, CEO of Austrange Solutions
 
-"We've been impressed with the practical, user-centered design of E-SIGHT. This collaboration will help us fulfill our mission of empowering visually impaired individuals with tools that significantly enhance their independence and quality of life." - Dr. Meena Sharma, Executive Director of VisionForward
+"We've been impressed with the practical, user-centered design of E-Kaathi. This collaboration will help us fulfill our mission of empowering visually impaired individuals with tools that significantly enhance their independence and quality of life." - Dr. Meena Sharma, Executive Director of VisionForward
 
 ## Looking Forward
 
 The first phase of device distribution will begin next month in Mumbai, followed by training programs in Delhi, Bangalore, and Chennai. We'll be documenting this journey and sharing updates regularly here on our blog.
 
-We're deeply grateful to everyone who has supported our mission so far, and we're excited about this new chapter in making E-SIGHT accessible to more people across India.
+We're deeply grateful to everyone who has supported our mission so far, and we're excited about this new chapter in making E-Kaathi accessible to more people across India.
     `,
     coverImage: "https://images.unsplash.com/photo-1556484687-30636164638b?q=80&w=2574&auto=format&fit=crop",
     author: {
@@ -310,9 +310,9 @@ Different types of visual impairment require different technological approaches:
 - Audio-haptic feedback systems
 - Object recognition and description
 
-## Our Approach with E-SIGHT
+## Our Approach with E-Kaathi
 
-E-SIGHT is designed to address multiple types of visual impairment through:
+E-Kaathi is designed to address multiple types of visual impairment through:
 
 1. **Customizable Settings**: Adapting to individual vision profiles
 2. **Multi-Modal Feedback**: Combining haptic and audio cues

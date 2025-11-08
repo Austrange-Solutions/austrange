@@ -76,7 +76,7 @@ export function NewsSection() {
           <TimelineItem
             date="March 2025"
             title="Startup Mahakumbh 2025"
-            description="Selected to showcase E-SIGHT at India's largest startup event in New Delhi."
+            description="Selected to showcase E-Kaathi at India's largest startup event in New Delhi."
             isActive={true}
             link="#"
           />
@@ -94,7 +94,7 @@ export function NewsSection() {
           />
           <TimelineItem
             date="December 2024"
-            title="E-SIGHT Beta Launch"
+            title="E-Kaathi Beta Launch"
             description="Successfully launched the beta version of our product with 50 early testers."
           />
           <TimelineItem

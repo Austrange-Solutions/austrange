@@ -18,6 +18,7 @@ interface BlogFormData {
     avatar: string;
     role: string;
   };
+  publishedAt?: string;
   tags: string[];
   isPublished: boolean;
 }
@@ -63,10 +64,11 @@ export default function EditBlogPage({ params }: EditBlogPageProps) {
     setIsSubmitting(true);
     
     try {
-      const response = await fetch(`/api/blogs/${blog.slug}`, {
+  const response = await fetch(`/api/admin/blogs/${blog.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
+          Authorization: `Bearer ${process.env.NEXT_PUBLIC_ADMIN_API_TOKEN ?? ''}`,
         },
         body: JSON.stringify(data),
       });
@@ -121,10 +123,14 @@ export default function EditBlogPage({ params }: EditBlogPageProps) {
         <p className="text-gray-600 mt-2">Update your blog post</p>
       </div>
 
-      <BlogForm 
-        initialData={blog} 
-        onSubmit={handleSubmit} 
-        isLoading={isSubmitting} 
+      <BlogForm
+        initialData={{
+          ...blog,
+          // ensure publishedAt is a string for the form (datetime-local uses string)
+          publishedAt: blog.publishedAt ? new Date(blog.publishedAt).toISOString() : undefined,
+        }}
+        onSubmit={handleSubmit}
+        isLoading={isSubmitting}
       />
     </div>
   );

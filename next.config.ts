@@ -14,6 +14,26 @@ const nextConfig: NextConfig = {
         hostname: "**.unsplash.com",
         pathname: "**",
       },
+      {
+        protocol: "https",
+        hostname: "**.s3.amazonaws.com",
+        pathname: "**",
+      },
+      {
+        protocol: "https",
+        hostname: "**.s3.*.amazonaws.com",
+        pathname: "**",
+      },
+      {
+        protocol: "https",
+        hostname: "**.cloudfront.net",
+        pathname: "**",
+      },
+      {
+        protocol: "https",
+        hostname: "dw9tsoyfcyk5k.cloudfront.net",
+        pathname: "**",
+      },
     ],
   },
 };

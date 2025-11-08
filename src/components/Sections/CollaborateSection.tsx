@@ -8,7 +8,7 @@ import { Building, Users, TrendingUp, School } from "lucide-react";
 const partners = [
   {
     title: "NGOs in Assistive Care",
-    description: "Partner with us to deploy E-SIGHT to those who need it most",
+    description: "Partner with us to deploy E-Kaathi to those who need it most",
     icon: <Users className="w-5 h-5" />,
     color: "from-blue-500 to-sky-300",
   },

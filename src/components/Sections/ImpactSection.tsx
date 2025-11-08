@@ -94,7 +94,7 @@ export function ImpactSection() {
                 <span className="ml-2 text-neutral-500 dark:text-neutral-400">positive feedback</span>
               </div>
               <p className="mt-4 text-neutral-500 dark:text-neutral-400">
-                Positive feedback from all early adopters of E-SIGHT
+                Positive feedback from all early adopters of E-Kaathi
               </p>
             </div>
           </motion.div>
@@ -185,7 +185,7 @@ export function ImpactSection() {
           <div className="grid md:grid-cols-2 gap-8">
             {[
               {
-                quote: "E-SIGHT has transformed my daily life, giving me confidence to navigate independently.",
+                quote: "E-Kaathi has transformed my daily life, giving me confidence to navigate independently.",
                 author: "Rahul M.",
                 role: "Early User",
                 image: "/assets/images/testimonial1.jpg" // Replace with actual image path

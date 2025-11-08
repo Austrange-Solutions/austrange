@@ -3,7 +3,6 @@ import { AnimatedGradientText } from "../magicui/animated-gradient-text";
 import { motion } from "framer-motion";
 import { ShimmerButton } from "../magicui/shimmer-button";
 import { HeroVideoDialogComponent } from "../Hero/HeroVideoDialog";
-import Image from "next/image";
 import Link from "next/link";
 
 const features = [
@@ -49,7 +48,7 @@ const userBenefits = [
   {
     title: "Greater mobility",
     description:
-      "E-SIGHT provides visually impaired individuals with enhanced navigation capabilities, helping them move confidently through various environments.",
+      "E-Kaathi provides visually impaired individuals with enhanced navigation capabilities, helping them move confidently through various environments.",
     imgSrc: "/assets/images/mobility.jpg",
     imgAlt: "Greater mobility",
     content: (
@@ -106,7 +105,7 @@ const userBenefits = [
   {
     title: "Independence and dignity",
     description:
-      "E-SIGHT empowers visually impaired individuals to navigate their surroundings with confidence and ease, promoting independence and dignity.",
+      "E-Kaathi empowers visually impaired individuals to navigate their surroundings with confidence and ease, promoting independence and dignity.",
     imgSrc: "/assets/images/dignity.jpg",
     imgAlt: "Independence and dignity",
     content: (
@@ -136,7 +135,7 @@ export function ProductSection() {
           className="text-center mb-16"
         >
           <AnimatedGradientText className="text-4xl md:text-5xl font-bold mb-4">
-            E-SIGHT: Smart Blind Stick
+            E-Kaathi: Smart Blind Stick
           </AnimatedGradientText>
           <p className="text-xl max-w-3xl mx-auto text-neutral-500 dark:text-neutral-400">
             An advanced smart blind stick developed with cutting-edge technology
@@ -155,14 +154,17 @@ export function ProductSection() {
             <div className="relative h-[500px] w-full rounded-2xl overflow-hidden shadow-xl">
               {/* Replace with actual product image */}
               <div className="absolute inset-0  flex items-center justify-center">
-                <Image
-                  src="/assets/images/product.png"
-                  alt="E-SIGHT"
-                  width={500}
-                  height={500}
-                  className="h-full w-fit object-cover transition-transform duration-500 hover:scale-105"
-                  loading="lazy"
-                />
+                <video
+                  src="/assets/video/e-kaathi.mp4"
+                  className="w-full object-cover transition-transform duration-500 hover:scale-105"
+                  controls
+                  autoPlay
+                  muted
+                  loop
+                  preload="metadata"
+                >
+                  Your browser does not support the video tag.
+                </video>
               </div>
             </div>
           </motion.div>
@@ -195,10 +197,10 @@ export function ProductSection() {
             </div>
 
             <div className="mt-10">
-              <Link href="https://www.e-sight.tech" target="_blank">
+              <Link href="https://www.maceazy.com" target="_blank">
                 <ShimmerButton className="w-full md:w-auto">
                   <span className="text-sm font-medium dark:text-white">
-                    Learn More About E-SIGHT
+                    Learn More About E-Kaathi
                   </span>
                 </ShimmerButton>
               </Link>
@@ -251,7 +253,7 @@ export function ProductSection() {
           </div>
 
           <div className="mt-12 flex justify-center">
-            <Link href="https://www.e-sight.tech" target="_blank">
+            <Link href="https://www.maceazy.com" target="_blank">
               <ShimmerButton>
                 <span className="text-sm font-medium dark:text-white">
                   See More Benefits

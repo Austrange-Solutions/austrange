@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -13,7 +13,8 @@ import {
   Heading1, 
   Heading2, 
   Eye, 
-  Edit 
+  Edit,
+  Upload 
 } from 'lucide-react';
 
 interface PlateEditorProps {
@@ -57,6 +58,64 @@ export function PlateEditor({
       textarea.focus();
       textarea.setSelectionRange(start + prefix.length, end + prefix.length);
     }, 0);
+  };
+
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleImageInsert = async (file: File | null) => {
+    if (!file) return;
+
+    try {
+      console.debug('Requesting presigned URL for', file.name, file.type);
+      const presignRes = await fetch('/api/admin/s3/presign', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${process.env.NEXT_PUBLIC_ADMIN_API_TOKEN ?? ''}`,
+        },
+        body: JSON.stringify({ fileName: file.name, fileType: file.type }),
+      });
+
+      const presignText = await presignRes.text();
+      let presignData: unknown = {};
+      try { presignData = JSON.parse(presignText); } catch { presignData = { raw: presignText }; }
+      console.debug('Presign response', presignRes.status, presignData);
+
+      const pd = presignData as { success?: boolean; data?: { url?: string; publicUrl?: string }; message?: string } | undefined;
+
+      if (!presignRes.ok || !pd?.success) {
+        const msg = pd?.message ?? (typeof presignData === 'string' ? presignData : JSON.stringify(presignData));
+        alert(`Presign failed: ${msg}`);
+        return;
+      }
+
+      const { url, publicUrl } = pd.data ?? {};
+      if (!url || !publicUrl) {
+        alert('Invalid presign response');
+        return;
+      }
+
+      console.debug('Uploading file to S3 presigned URL', url);
+      const uploadRes = await fetch(url, {
+        method: 'PUT',
+        headers: { 'Content-Type': file.type },
+        body: file,
+      });
+
+      if (!uploadRes.ok) {
+        let text = '';
+        try { text = await uploadRes.text(); } catch (e) { text = String(e); }
+        console.error('S3 upload failed', uploadRes.status, text);
+        alert(`Upload failed: ${uploadRes.status} ${text}`);
+        return;
+      }
+
+      // Insert markdown image link at cursor
+      insertMarkdown(`![Image](${publicUrl})\n`);
+    } catch (err) {
+      console.error('Image upload error', err);
+      alert('Failed to upload image');
+    }
   };
 
   const renderPreview = (markdown: string) => {
@@ -145,6 +204,24 @@ export function PlateEditor({
           <Quote className="h-4 w-4" />
         </Button>
         <div className="ml-auto">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => handleImageInsert(e.target.files?.[0] ?? null)}
+          />
+
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => fileInputRef.current?.click()}
+            title="Insert image"
+          >
+            <Upload className="h-4 w-4" />
+          </Button>
+
           <Button
             type="button"
             variant="ghost"

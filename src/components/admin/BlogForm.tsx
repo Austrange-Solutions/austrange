@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -22,6 +23,7 @@ interface BlogFormData {
     avatar: string;
     role: string;
   };
+  publishedAt?: string;
   tags: string[];
   isPublished: boolean;
 }
@@ -58,14 +60,26 @@ export function BlogForm({ initialData, onSubmit, isLoading = false }: BlogFormP
       coverImage: initialData?.coverImage || '',
       author: initialData?.author || authorOptions[0],
       isPublished: initialData?.isPublished || false,
+      publishedAt: initialData?.publishedAt ? toDateTimeLocal(initialData.publishedAt as string | Date) : undefined,
     },
   });
+
+  // Convert ISO/date to datetime-local input string (YYYY-MM-DDTHH:MM)
+  function toDateTimeLocal(value?: string | Date) {
+    if (!value) return undefined;
+    const d = new Date(value);
+    const tzOffset = d.getTimezoneOffset();
+    const local = new Date(d.getTime() - tzOffset * 60000);
+    return local.toISOString().slice(0, 16);
+  }
 
   useEffect(() => {
     if (initialData?.content) {
       setContent(initialData.content);
     }
   }, [initialData]);
+
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const addTag = () => {
     if (newTag.trim() && !tags.includes(newTag.trim())) {
@@ -85,11 +99,22 @@ export function BlogForm({ initialData, onSubmit, isLoading = false }: BlogFormP
   };
 
   const onFormSubmit = async (data: BlogFormData) => {
-    await onSubmit({
+    // Normalize publishedAt (datetime-local) to an ISO string so server stores correct UTC time
+    const payload: Partial<BlogFormData> & { tags: string[] } = {
       ...data,
       content,
       tags,
-    });
+    };
+
+    if (data.publishedAt) {
+      // data.publishedAt comes from <input type="datetime-local" /> in local time
+      const dt = new Date(data.publishedAt);
+      if (!isNaN(dt.getTime())) {
+        payload.publishedAt = dt.toISOString();
+      }
+    }
+
+  await onSubmit(payload as BlogFormData);
   };
 
   return (
@@ -133,7 +158,79 @@ export function BlogForm({ initialData, onSubmit, isLoading = false }: BlogFormP
                 {...register('coverImage', { required: 'Cover image is required' })}
                 placeholder="https://example.com/image.jpg"
               />
-              <Button type="button" variant="outline" size="icon">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+
+                  try {
+                    console.debug('Requesting presigned URL for', file.name, file.type);
+                    const presignRes = await fetch('/api/admin/s3/presign', {
+                      method: 'POST',
+                      headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${process.env.NEXT_PUBLIC_ADMIN_API_TOKEN ?? ''}`,
+                      },
+                      body: JSON.stringify({ fileName: file.name, fileType: file.type }),
+                    });
+
+                    const presignText = await presignRes.text();
+                    let presignData: unknown = {};
+                    try { presignData = JSON.parse(presignText); } catch { presignData = { raw: presignText }; }
+                    console.debug('Presign response', presignRes.status, presignData);
+
+                    const pd = presignData as { success?: boolean; data?: { url?: string; publicUrl?: string }; message?: string } | undefined;
+
+                    if (!presignRes.ok || !pd?.success) {
+                      const msg = pd?.message ?? (typeof presignData === 'string' ? presignData : JSON.stringify(presignData));
+                      alert(`Presign failed: ${msg}`);
+                      return;
+                    }
+
+                    const { url, publicUrl } = pd.data ?? {};
+                    if (!url || !publicUrl) {
+                      alert('Invalid presign response');
+                      return;
+                    }
+
+                    console.debug('Uploading file to S3 presigned URL', url);
+                    const uploadRes = await fetch(url, {
+                      method: 'PUT',
+                      headers: {
+                        'Content-Type': file.type,
+                      },
+                      body: file,
+                    });
+
+                    if (!uploadRes.ok) {
+                      let text = '';
+                      try { text = await uploadRes.text(); } catch (e) { text = String(e); }
+                      console.error('S3 upload failed', uploadRes.status, text);
+                      alert(`Upload failed: ${uploadRes.status} ${text}`);
+                      return;
+                    }
+
+                    // Success
+                    console.debug('Upload successful, publicUrl=', publicUrl);
+                    setValue('coverImage', publicUrl);
+                  } catch (err) {
+                    console.error('Upload error', err);
+                    alert('Failed to upload image. See console for details.');
+                  }
+                }}
+              />
+
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                onClick={() => fileInputRef.current?.click()}
+                title="Upload cover image"
+              >
                 <Upload className="h-4 w-4" />
               </Button>
             </div>
@@ -182,6 +279,18 @@ export function BlogForm({ initialData, onSubmit, isLoading = false }: BlogFormP
             />
             <Label htmlFor="isPublished">Publish immediately</Label>
           </div>
+
+          {/* Publish Date */}
+          <div className="md:col-span-2">
+            <Label htmlFor="publishedAt">Publish Date</Label>
+            <Input
+              id="publishedAt"
+              type="datetime-local"
+              {...register('publishedAt')}
+              className="mt-1"
+            />
+            <p className="text-sm text-gray-500 mt-1">Set a specific publish date/time (optional). If left empty, the server will use the current time when publishing.</p>
+          </div>
         </div>
 
         {/* Tags */}
@@ -224,9 +333,11 @@ export function BlogForm({ initialData, onSubmit, isLoading = false }: BlogFormP
 
       {/* Submit Button */}
       <div className="flex justify-end gap-4">
-        <Button type="button" variant="outline">
-          Cancel
-        </Button>
+        <Link href="/admin">
+          <Button type="button" variant="outline">
+            Cancel
+          </Button>
+        </Link>
         <Button type="submit" disabled={isLoading}>
           {isLoading ? 'Saving...' : initialData ? 'Update Post' : 'Create Post'}
         </Button>
